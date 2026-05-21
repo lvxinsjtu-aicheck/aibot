@@ -1,0 +1,5 @@
+# FROM alpine
+# 替换原来的 echo 命令，让容器一直挂着
+CMD echo "Hello, i am your aibot to help you get newest news and information today!"
+CMD echo "give you right suggestion in bussiness management and stock market!"
+CMD ["tail", "-f", "/dev/null"]

@@ -1,0 +1,3 @@
+FROM alpine
+# 替换原来的 echo 命令，让容器一直挂着
+CMD ["tail", "-f", "/dev/null"]
