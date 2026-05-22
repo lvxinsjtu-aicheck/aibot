@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from typing import List, Dict
 
+from app.src.services.ocr import ocr_image
+
 
 def _normalize_header(header: str) -> str:
     return header.strip().lower().replace(" ", "_").replace("%", "pct")
@@ -42,6 +44,14 @@ def parse_csv_holdings(file_path: str) -> List[Dict]:
     return parsed
 
 
+def parse_image_holdings(file_path: str) -> List[Dict]:
+    try:
+        text, _ = ocr_image(file_path)
+        return parse_markdown_holdings(text)
+    except Exception as e:
+        raise RuntimeError(f"OCR failed: {e}")
+
+
 def parse_holdings_file(file_path: str) -> List[Dict]:
     ext = Path(file_path).suffix.lower()
     if ext in {".md", ".markdown"}:
@@ -49,6 +59,8 @@ def parse_holdings_file(file_path: str) -> List[Dict]:
             return parse_markdown_holdings(f.read())
     if ext in {".csv", ".txt"}:
         return parse_csv_holdings(file_path)
+    if ext in {".png", ".jpg", ".jpeg", ".bmp", ".gif", ".tiff"}:
+        return parse_image_holdings(file_path)
     with open(file_path, "r", encoding="utf-8", errors="replace") as f:
         return parse_markdown_holdings(f.read())
 

@@ -1,0 +1,1 @@
+[2026-05-22 19:05:32] user_id=123 error=RuntimeError: OCR failed: Tesseract executable not found. Please install the Tesseract OCR engine and ensure it is on your PATH. On Windows, install from https://github.com/tesseract-ocr/tesseract/releases and restart the terminal. If it is installed but not on PATH, set the environment variable TESSERACT_CMD or add its folder to PATH.
