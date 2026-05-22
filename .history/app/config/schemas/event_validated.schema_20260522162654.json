@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event_validated.schema.json",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": {"type": "string"},
+    "market_reacted": {"type": "boolean"},
+    "price_change": {"type": "number"},
+    "volume_multiple": {"type": "number"}
+  }
+}

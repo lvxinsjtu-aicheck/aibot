@@ -1,0 +1,16 @@
+{
+  "searxng": {
+    "url": "http://localhost:8080",
+    "timeout": 10
+  },
+  "deepseek": {
+    "base_url": "https://api.deepseek.com",
+    "model_light": "deepseek-v4-flash",
+    "model_pro": "deepseek-v4-pro"
+  },
+  "pipeline": {
+    "cache_hours": 72,
+    "impact_threshold": 80,
+    "max_deep_per_day": 6
+  }
+}

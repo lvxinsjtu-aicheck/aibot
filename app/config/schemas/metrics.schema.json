@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metrics.schema.json",
+  "type": "object",
+  "properties": {
+    "pipeline_latency_ms": {"type": "number"},
+    "deep_calls": {"type": "integer"},
+    "cost_estimate": {"type": "number"}
+  }
+}

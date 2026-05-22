@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event_major.schema.json",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": {"type": "string"},
+    "hard_event": {"type": "boolean"},
+    "time_window_hours": {"type": "integer"}
+  }
+}

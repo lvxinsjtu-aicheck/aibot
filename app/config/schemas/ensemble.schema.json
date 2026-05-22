@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ensemble.schema.json",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": {"type": "string"},
+    "champion_id": {"type": "string"},
+    "challenger_id": {"type": "string"},
+    "champion_perf": {"type": "number"},
+    "challenger_perf": {"type": "number"},
+    "promoted": {"type": "boolean"}
+  }
+}

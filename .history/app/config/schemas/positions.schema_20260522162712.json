@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "positions.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["symbol", "side", "size"],
+    "properties": {
+      "symbol": {"type": "string"},
+      "side": {"type": "string", "enum": ["long", "short"]},
+      "size": {"type": "number"},
+      "cost": {"type": "number"},
+      "risk_level": {"type": "string"},
+      "stop_loss": {"type": "number"}
+    }
+  }
+}

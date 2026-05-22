@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reports.schema.json",
+  "type": "object",
+  "properties": {
+    "period": {"type": "string"},
+    "summary": {"type": "string"}
+  }
+}

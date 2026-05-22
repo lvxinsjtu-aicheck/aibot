@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decision.schema.json",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": {"type": "string"},
+    "risk_score": {"type": "number"},
+    "suggested_fraction": {"type": "number"},
+    "allocations": {"type": "array", "items": {"type": "object"}}
+  }
+}

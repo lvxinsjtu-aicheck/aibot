@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event_candidate.schema.json",
+  "type": "object",
+  "required": ["id", "impact_score"],
+  "properties": {
+    "id": {"type": "string"},
+    "impact_score": {"type": "number", "minimum": 0, "maximum": 100},
+    "source_count": {"type": "integer"},
+    "watchlist_hit": {"type": "boolean"}
+  }
+}

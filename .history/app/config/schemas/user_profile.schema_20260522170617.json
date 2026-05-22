@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "user_profile.schema.json",
+  "type": "object",
+  "required": ["id", "username", "email"],
+  "properties": {
+    "id": {"type": "string"},
+    "username": {"type": "string"},
+    "email": {"type": "string", "format": "email"},
+    "quota_gb": {"type": "number"},
+    "roles": {"type": "array", "items": {"type": "string"}}
+  }
+}

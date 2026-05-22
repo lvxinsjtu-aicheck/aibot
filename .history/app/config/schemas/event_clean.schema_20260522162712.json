@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event_clean.schema.json",
+  "type": "object",
+  "required": ["id", "title", "source", "timestamp", "url"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "source": {"type": "string"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "url": {"type": "string"},
+    "summary": {"type": "string"},
+    "language": {"type": "string"},
+    "industry": {"type": "string"},
+    "dedup_group_id": {"type": "string"},
+    "dedup_reason": {"type": "string"}
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "searxng": {
+    "url": "http://localhost:8080",
+    "timeout": 10
+  },
+  "deepseek": {
+    "base_url": "https://api.deepseek.com",
+    "model_light": "deepseek-v4-flash",
+    "model_pro": "deepseek-v4-pro"
+  },
+  "pipeline": {
+    "cache_hours": 72,
+    "impact_threshold": 80,
+    "max_deep_per_day": 6
+  },
+  "simulation": {
+    "enabled": true,
+    "bar_minutes": 5,
+    "tuning_interval": "daily",
+    "data_source": "akshare"
+  },
+  "notifications": {
+    "provider": "wechat",
+    "max_per_day": 3,
+    "max_per_hour": 1,
+    "quiet_hours": [22, 7],
+    "only_major_and_position_hit": true
+  }
+  ,
+  "storage": {
+    "base_path": "./app/data",
+    "quotas": {
+      "raw_gb": 15,
+      "simulation_gb": 15,
+      "processed_gb": 3,
+      "models_gb": 3,
+      "backups_gb": 2,
+      "logs_gb": 1
+    },
+    "auto_cleanup_days": 90
+  }
+}

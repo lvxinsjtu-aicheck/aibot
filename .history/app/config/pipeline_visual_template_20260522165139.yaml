@@ -1,0 +1,108 @@
+graph:
+  name: event_driven_graph
+  nodes:
+    - id: ingest
+      label: 采集层
+      outputs: [event_raw]
+    - id: notify_bootstrap
+      label: 推送层
+      inputs: [event_raw]
+      outputs: [event_raw]
+    - id: dedup
+      label: 去重层
+      inputs: [event_raw]
+      outputs: [event_clean]
+    - id: screening_light
+      label: AI 初筛层
+      inputs: [event_clean]
+      outputs: [event_scored]
+    - id: hot_terms
+      label: AI 热词提取
+      inputs: [event_scored]
+      outputs: [event_featured]
+    - id: position_sync
+      label: 持仓同步层
+      outputs: [positions]
+    - id: pre_accurate_gate
+      label: 前置准确分析
+      inputs: [event_featured]
+      outputs: [event_candidate]
+    - id: major_impact_gate
+      label: 重大影响筛选
+      inputs: [event_candidate]
+      outputs: [event_major]
+    - id: market_check
+      label: 行情验证
+      inputs: [event_major]
+      outputs: [event_validated]
+    - id: context_memory
+      label: 关键词记忆层
+      inputs: [event_validated]
+      outputs: [event_context]
+    - id: perception
+      label: 感知层
+      inputs: [event_context]
+      outputs: [perception_features]
+    - id: decision
+      label: 决策层
+      inputs: [perception_features, positions]
+      outputs: [decision_signal]
+    - id: ensemble
+      label: 竞赛层
+      inputs: [perception_features, decision_signal]
+      outputs: [promoted_strategy]
+    - id: deep_analysis
+      label: AI 深度分析层
+      inputs: [event_context, positions]
+      outputs: [analysis_report]
+    - id: market_watch
+      label: 盯盘监控层
+      inputs: [analysis_report]
+      outputs: [alerts]
+    - id: delivery
+      label: 推送与执行层
+      inputs: [alerts]
+      outputs: [user_notify]
+    - id: orchestration
+      label: 全流程联调
+      outputs: [metrics]
+    - id: replay
+      label: 回放与监控
+      inputs: [metrics]
+      outputs: [reports]
+
+  edges:
+    - from: ingest
+      to: notify_bootstrap
+    - from: notify_bootstrap
+      to: dedup
+    - from: dedup
+      to: screening_light
+    - from: screening_light
+      to: hot_terms
+    - from: hot_terms
+      to: pre_accurate_gate
+    - from: pre_accurate_gate
+      to: major_impact_gate
+    - from: major_impact_gate
+      to: market_check
+    - from: market_check
+      to: context_memory
+    - from: context_memory
+      to: deep_analysis
+    - from: position_sync
+      to: deep_analysis
+    - from: context_memory
+      to: perception
+    - from: perception
+      to: decision
+    - from: decision
+      to: ensemble
+    - from: ensemble
+      to: deep_analysis
+    - from: deep_analysis
+      to: market_watch
+    - from: market_watch
+      to: delivery
+    - from: orchestration
+      to: replay

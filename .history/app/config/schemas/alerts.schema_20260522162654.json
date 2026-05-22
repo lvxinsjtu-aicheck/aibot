@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alerts.schema.json",
+  "type": "object",
+  "required": ["event_id", "level", "message"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "level": {"type": "string", "enum": ["info", "warning", "critical"]},
+    "message": {"type": "string"},
+    "channels": {"type": "array", "items": {"type": "string"}}
+  }
+}

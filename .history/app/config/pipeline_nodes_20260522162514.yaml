@@ -1,0 +1,168 @@
+pipeline:
+  name: event_driven_pipeline
+  version: 1
+  nodes:
+    - id: ingest
+      name: 采集层
+      description: 数据入口，采集快讯和新闻
+      inputs: []
+      outputs:
+        - event_raw
+      config:
+        sources: [rss, akshare, aktools]
+        schema: [title, source, timestamp, url, summary, language, industry]
+
+    - id: notify_bootstrap
+      name: 推送层
+      description: 首条通知验证
+      inputs:
+        - event_raw
+      outputs:
+        - event_raw
+      config:
+        priority: basic
+        rate_limit_per_hour: 30
+
+    - id: dedup
+      name: 去重层
+      description: 去重和相似事件合并
+      inputs:
+        - event_raw
+      outputs:
+        - event_clean
+      config:
+        link_dedup: true
+        source_dedup: true
+        semantic_dedup: true
+
+    - id: screening_light
+      name: AI 初筛层
+      description: 高影响事件初筛
+      inputs:
+        - event_clean
+      outputs:
+        - event_scored
+      config:
+        model: deepseek-v4-flash
+        output_fields: [impact_score, reason_tags]
+
+    - id: hot_terms
+      name: AI 热词提取
+      description: 事件特征提取
+      inputs:
+        - event_scored
+      outputs:
+        - event_featured
+      config:
+        fields: [hot_terms, entities, industry_tags]
+
+    - id: position_sync
+      name: 持仓同步层
+      description: 同步用户持仓
+      inputs: []
+      outputs:
+        - positions
+      config:
+        source: json
+        schema: [symbol, side, size, cost, risk_level, stop_loss]
+
+    - id: pre_accurate_gate
+      name: 前置准确分析
+      description: 多源确认和阈值淘汰
+      inputs:
+        - event_featured
+      outputs:
+        - event_candidate
+      config:
+        min_sources: 2
+        impact_threshold: 80
+        watchlist_required: true
+
+    - id: major_impact_gate
+      name: 重大影响筛选
+      description: 仅保留可驱动调仓事件
+      inputs:
+        - event_candidate
+      outputs:
+        - event_major
+      config:
+        time_window_hours: 72
+        hard_events_only: true
+
+    - id: market_check
+      name: 行情验证
+      description: 判断事件是否已被市场反应
+      inputs:
+        - event_major
+      outputs:
+        - event_validated
+      config:
+        price_change_threshold: 0.03
+        volume_multiple_threshold: 2.0
+        reaction_window_hours: 2
+
+    - id: context_memory
+      name: 关键词记忆层
+      description: 事件上下文和关联
+      inputs:
+        - event_validated
+      outputs:
+        - event_context
+      config:
+        cache_hours: 72
+        top_k_context: 3
+
+    - id: deep_analysis
+      name: AI 深度分析层
+      description: 调仓建议与潜力股挖掘
+      inputs:
+        - event_context
+        - positions
+      outputs:
+        - analysis_report
+      config:
+        model: deepseek-v4-pro
+        outputs: [rebalance_advice, beneficiaries, confidence]
+        web_search: mcp_searxng
+
+    - id: market_watch
+      name: 盯盘监控层
+      description: 实时价格提醒与事件联动
+      inputs:
+        - analysis_report
+      outputs:
+        - alerts
+      config:
+        price_alerts: true
+
+    - id: delivery
+      name: 推送与执行层
+      description: 高影响事件推送
+      inputs:
+        - alerts
+      outputs:
+        - user_notify
+      config:
+        priority: high
+        quiet_hours: [22, 7]
+
+    - id: orchestration
+      name: 全流程联调
+      description: 定时调度、并发、容错
+      inputs: []
+      outputs:
+        - metrics
+      config:
+        schedule: "*/5 * * * *"
+        concurrency: 4
+        retry: 2
+
+    - id: replay
+      name: 回放与监控
+      description: 延迟统计与复盘
+      inputs:
+        - metrics
+      outputs:
+        - reports
+      config:
+        retention_days: 30

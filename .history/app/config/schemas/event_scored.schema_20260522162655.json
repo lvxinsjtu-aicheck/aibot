@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event_scored.schema.json",
+  "type": "object",
+  "required": ["id", "impact_score"],
+  "properties": {
+    "id": {"type": "string"},
+    "impact_score": {"type": "number", "minimum": 0, "maximum": 100},
+    "reason_tags": {"type": "array", "items": {"type": "string"}}
+  }
+}

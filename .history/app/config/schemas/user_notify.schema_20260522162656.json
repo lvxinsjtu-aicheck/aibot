@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "user_notify.schema.json",
+  "type": "object",
+  "required": ["title", "body"],
+  "properties": {
+    "title": {"type": "string"},
+    "body": {"type": "string"},
+    "priority": {"type": "string", "enum": ["low", "normal", "high"]}
+  }
+}

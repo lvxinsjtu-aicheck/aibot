@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perception.schema.json",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": {"type": "string"},
+    "source_score": {"type": "number"},
+    "sentiment_score": {"type": "number"},
+    "novelty_score": {"type": "number"},
+    "entities": {"type": "array", "items": {"type": "string"}}
+  }
+}

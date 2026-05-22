@@ -1,0 +1,42 @@
+# Disk allocation plan for 40 GB disk assigned to project
+# Sizes in GB. Reserve 1 GB for system/overhead.
+allocation:
+  total_gb: 40
+  reserved_gb: 1
+  usable_gb: 39
+
+paths:
+  - path: app/data/raw
+    purpose: 原始抓取数据（RSS、快讯、原文、抓取 HTML）
+    quota_gb: 15
+    notes: "保留大量空间以存储原始快讯、原始网页、抓取日志，便于排查与重处理。"
+
+  - path: app/data/simulation
+    purpose: 模拟盘历史行情与回放数据（5 分钟级 OHLCV）
+    quota_gb: 15
+    notes: "存放你自有的大盘/个股历史数据用于回测与模拟盘（优先保证此项）。"
+
+  - path: app/data/processed
+    purpose: 处理后数据（去重后事件、索引、embeddings 缓存）
+    quota_gb: 3
+    notes: "轻量存储清洗后或中间产物，支持快速查询与合并。"
+
+  - path: app/data/models
+    purpose: 本地小模型/向量索引/缓存权重
+    quota_gb: 3
+    notes: "存放小模型、向量索引、embedding 缓存等。大模型仍使用云端 DeepSeek。"
+
+  - path: app/data/backups
+    purpose: 周期性快照与重要数据备份
+    quota_gb: 2
+    notes: "用于保存自动快照、每日/每周回放记录。"
+
+  - path: app/logs
+    purpose: 日志
+    quota_gb: 1
+    notes: "日志轮转与压缩策略建议每周轮转并压缩归档到 backups。"
+
+recommendations:
+  - "优先保证 simulation 和 raw 两项的空间。"
+  - "定期（例如每月）检查占用情况并清理超过保留期的原始文件。"
+  - "使用压缩（gzip/parquet）和分区（按日/按标的）来降低存储占用。"

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis_report.schema.json",
+  "type": "object",
+  "required": ["event_id", "rebalance_advice"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "rebalance_advice": {"type": "string", "enum": ["increase", "decrease", "hold"]},
+    "beneficiaries": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "already_priced_in": {"type": "boolean"},
+    "context_summary": {"type": "string"}
+  }
+}

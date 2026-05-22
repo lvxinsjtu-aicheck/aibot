@@ -1,0 +1,8 @@
+# Ignore sensitive and runtime files
+app/config/settings.json
+*.key
+app/data/
+__pycache__/
+.venv/
+env/
+*.pyc
