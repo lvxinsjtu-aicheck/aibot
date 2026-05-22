@@ -34,6 +34,7 @@ setx PYTHONPATH .
 rq worker -u redis://localhost:6379/0 webhook
 ```
 
-Notes:
-- This uses Redis + RQ for durable background jobs; it's suitable for production.
-- Requires `tesseract` installed on the host for OCR to work.
+ Heartbeat log:
+ - The webhook app writes a heartbeat entry every 2 minutes to `app/logs/heartbeat.log`.
+ - Use this file to verify the service is alive and not stuck.
+ 

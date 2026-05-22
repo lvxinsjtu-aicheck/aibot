@@ -2,15 +2,19 @@ import os
 import shutil
 import json
 import asyncio
+from datetime import datetime
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
 import redis
 from rq import Queue
 
 from app.scripts import process_wechat_image
+from app.src.services.holdings_parser import parse_holdings_file, save_holdings_for_user
 from app.webhook.worker import apply_delta
 
 BASE_USERS = os.path.join(os.getcwd(), "app", "data", "users")
+HEARTBEAT_DIR = os.path.join(os.getcwd(), "app", "logs")
+HEARTBEAT_FILE = os.path.join(HEARTBEAT_DIR, "heartbeat.log")
 
 app = FastAPI(title="WeChat Webhook Receiver")
 
@@ -24,8 +28,21 @@ rq_queue = None
 async def startup_event():
     global redis_conn, rq_queue
     os.makedirs(BASE_USERS, exist_ok=True)
+    os.makedirs(HEARTBEAT_DIR, exist_ok=True)
     redis_conn = redis.from_url(REDIS_URL)
     rq_queue = Queue("webhook", connection=redis_conn)
+    asyncio.create_task(write_heartbeat())
+
+
+async def write_heartbeat():
+    while True:
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        try:
+            with open(HEARTBEAT_FILE, "a", encoding="utf-8") as f:
+                f.write(f"[{timestamp}] heartbeat\n")
+        except Exception:
+            pass
+        await asyncio.sleep(120)
 
 
 def save_upload_file(user_id: str, upload: UploadFile) -> str:
